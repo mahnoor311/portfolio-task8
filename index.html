@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mahnoor Qaiser – Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- AOS CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+        /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Poppins", sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      background: #fdfdfd;
+      color: #333;
+      transition: background 0.3s, color 0.3s;
+      overflow-x: hidden; /* 🔥 horizontal drag hata diya */
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      z-index: 1000;
+    }
+
+    nav ul { list-style: none; display: flex; gap: 20px; }
+    nav a {
+      color: #333; text-decoration: none; font-weight: 500;
+      transition: all 0.3s ease; padding: 5px 10px; border-radius: 5px;
+    }
+    nav a:hover { background: #ff6b6b; color: #fff; }
+    .logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #ff6b6b; /* 🔥 yahan apna color dal do */
+}
+
+
+    /* 🔥 Hamburger Menu */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #ff6b6b;
+    }
+
+    @media (max-width: 900px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px; right: 20px;
+        background: white;
+        padding: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        border-radius: 10px;
+      }
+      nav ul.active { display: flex; }
+      .menu-toggle { display: block; }
+    }
+
+/* 🔥 Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* When menu is active → change hamburger to X */
+.menu-toggle.active i::before {
+  content: "\f00d"; /* fa-times icon (X) */
+}
+
+    /* Hero Section */
+    header {
+      height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 0 20px;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      color: #333;
+    }
+    header h1 { font-size: 3rem; margin-bottom: 10px; font-weight: 700; }
+    header h2 { font-weight: 400; margin-bottom: 20px; font-size: 1.4rem; color: #444; }
+    header p { max-width: 600px; margin-bottom: 30px; padding: 0 10px; }
+
+    .btn-group { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      background: #ff6b6b; color: #fff; padding: 12px 20px;
+      border-radius: 8px; text-decoration: none; font-weight: 600;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .btn:hover { background: #ff3b3b; transform: scale(1.05); }
+    .btn-outline { background: transparent; border: 2px solid #ff6b6b; color: #ff6b6b; }
+    .btn-outline:hover { background: #ff6b6b; color: #fff; }
+
+    section { padding: 80px 20px; max-width: 1100px; margin: auto; }
+    h2 { text-align: center; margin-bottom: 40px; font-size: 2rem; color: #ff6b6b; }
+
+    /* About */
+    .about-content { display: flex; align-items: center; justify-content: center; gap: 50px; flex-wrap: wrap; }
+    .about-image img {
+      width: 280px; height: 280px; border-radius: 20px; object-fit: cover;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); transition: transform 0.4s ease;
+    }
+    .about-image img:hover { transform: scale(1.05); }
+    .about-text { flex: 1; min-width: 280px; }
+    .about-text h3 span { color: #da8a68; font-weight: 700; }
+
+    /* Skills */
+    .skills-buttons { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 20px; }
+    .skill-btn {
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #ff6b6b, #ff9a9e);
+      color: #fff; border: none; padding: 10px 20px; border-radius: 30px;
+      font-size: 1rem; font-weight: 500; cursor: default;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-btn:hover { transform: scale(1.05); box-shadow: 0 0 15px rgba(255, 107, 107, 0.6); }
+    .skill-btn img { width: 22px; height: 22px; }
+
+    /* Projects */
+    .projects-list { display: flex; flex-direction: column; gap: 30px; max-width: 800px; margin: auto; }
+    .project-item {
+      padding: 20px; border-left: 5px solid #ff6b6b; background: #fff;
+      transition: all 0.3s ease; border-radius: 8px;
+    }
+    .project-item:hover { background: #ff6b6b; color: #fff; transform: translateX(8px); }
+    .project-item h3 { margin-bottom: 8px; }
+    .project-links a {
+      margin-right: 12px; font-size: 0.9rem; text-decoration: none; font-weight: 600;
+      color: #ff6b6b; transition: color 0.3s;
+    }
+    .project-item:hover .project-links a { color: #fff; }
+
+    /* Contact */
+    .contact-section { padding: 80px 20px; background: linear-gradient(135deg, #fff7f2, #ffe8dc); }
+    .contact-section h2 { font-size: 2rem; margin-bottom: 10px; color: #ff6b00; text-align: center; }
+    .contact-text { color: #555; margin-bottom: 40px; text-align: center; font-size: 1.1rem; }
+
+    .contact-wrapper {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: auto; padding: 30px;
+      background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(255, 107, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .contact-wrapper:hover { transform: scale(1.01); box-shadow: 0 15px 40px rgba(255, 107, 0, 0.25); }
+    .contact-info h3 { margin-bottom: 20px; color: #ff6b00; font-size: 1.4rem; }
+    .contact-info p { margin-bottom: 12px; color: #333; font-size: 1rem; }
+    .contact-info strong { color: #ff6b00; }
+    .contact-form form { display: flex; flex-direction: column; }
+    .contact-form input, .contact-form textarea {
+      padding: 14px; margin-bottom: 18px; border: 1.5px solid #ddd; border-radius: 10px;
+      font-size: 1rem; transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none; border-color: #ff6b00; box-shadow: 0 0 8px rgba(255, 107, 0, 0.3);
+    }
+    .contact-form button {
+      background: linear-gradient(135deg, #ff6b00, #ff8533); color: white;
+      border: none; padding: 14px; border-radius: 10px; cursor: pointer;
+      font-size: 1.1rem; font-weight: 600;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .contact-form button:hover {
+      background: linear-gradient(135deg, #ff8533, #ff6b00);
+      transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255, 107, 0, 0.4);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      header h1 { font-size: 2.5rem; }
+    }
+    @media (max-width: 900px) {
+      nav ul { display: none; }
+      .contact-wrapper { grid-template-columns: 1fr; padding: 20px; }
+      header h1 { font-size: 2.2rem; }
+      header h2 { font-size: 1.2rem; }
+      .about-content { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .btn { padding: 10px 16px; font-size: 0.9rem; }
+      .skill-btn { font-size: 0.85rem; padding: 8px 14px; }
+      .project-item { padding: 15px; }
+      .contact-section h2 { font-size: 1.6rem; }
+    }
+
+    /* Footer */
+    footer { text-align: center; padding: 20px; background: #d87504; color: white; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Mahnoor Qaiser</div>
+    <div class="menu-toggle"><i class="fas fa-bars"></i></div> <!-- 🔥 hamburger -->
+    <ul>
+      <li><a href="#about"> About</a></li>
+      <li><a href="#skills"> Skills</a></li>
+      <li><a href="#projects"></i> Projects</a></li>
+      <li><a href="#contact"> Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home">
+    <h1 data-aos="fade-down">Hi, I'm Mahnoor Qaiser</h1>
+    <h2 data-aos="fade-up">Front-End Developer</h2>
+    <p data-aos="zoom-in">I design and develop responsive, user-friendly, and visually appealing websites. Let's create something amazing together!</p>
+    <div class="btn-group" data-aos="fade-up">
+      <a href="#projects" class="btn">View My Work</a>
+      <a href="./mahnoor-qaiser(cv).pdf" class="btn btn-outline" download>Download Resume</a>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <div class="about-content">
+      <div class="about-image">
+        <img src="./—Pngtree—web developer isometric illustration_6067558.png" alt="Mahnoor Qaiser">
+      </div>
+      <div class="about-text">
+        <h2>About Me</h2>
+        <h3>I'm <span>Mahnoor Qaiser</span></h3>
+        <p>A passionate <strong>Front-End Developer</strong> who creates clean, responsive, and user-friendly websites.</p>
+        <p>With a focus on performance and modern design trends, I aim to help brands stand out in the digital world.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" data-aos="fade-left">
+    <h2>Skills</h2>
+    <div class="skills-buttons">
+      <button class="skill-btn"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"> HTML5</button>
+      <button class="skill-btn"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"> CSS3</button>
+      <button class="skill-btn"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"> JavaScript</button>
+      <button class="skill-btn"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"> React</button>
+      <button class="skill-btn"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"> Git & GitHub</button>
+      <button class="skill-btn"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"> Bootstrap</button>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" data-aos="fade-up">
+    <h2>Projects</h2>
+    <div class="projects-list">
+      <div class="project-item" data-aos="fade-left">
+        <h3>Shopping-Clone</h3>
+        <p>A professional landing page for a PulseX brand with a modern layout and responsive design.</p>
+        <div class="project-links">
+          <a href="https://watch-clones.netlify.app/">Live Demo</a>
+          <a href="https://github.com/mahnoor311/watch-shoppingclone.git">GitHub</a>
+        </div>
+      </div>
+      <div class="project-item" data-aos="fade-right">
+        <h3>Blog WebPage</h3>
+        <p>A mock Volunteer Blog Webpage front-end built with HTML, CSS, and JavaScript.</p>
+        <div class="project-links">
+          <a href="https://volunter-blog.netlify.app/">Live Demo</a>
+          <a href="https://github.com/mahnoor311/watch-shoppingclone.git">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2>Contact Me</h2>
+      <p class="contact-text">Have a project in mind or want to work together? Feel free to reach out!</p>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>Get in Touch</h3>
+          <p><strong>Email:</strong> mahnoor@gmail.com</p>
+          <p><strong>Phone:</strong> +92 300 1234567</p>
+          <p><strong>Location:</strong> Islamabad, Pakistan</p>
+        </div>
+        <div class="contact-form">
+          <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Mahnoor Qaiser. All Rights Reserved.</p>
+  </footer>
+
+  <!-- AOS JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init();
+
+  // AOS animation init
+  AOS.init();
+
+  // Navbar toggle
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector("nav ul");
+
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+</script>
+
+
+</body>
+</html>
